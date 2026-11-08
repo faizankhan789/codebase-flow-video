@@ -1,6 +1,23 @@
-# codebase-flow-video
+<h1 align="center">codebase-flow-video</h1>
 
-**Your codebase, explained in one video. Checked against the real code.**
+<p align="center"><strong>Your codebase, explained in one video. Checked against the real code.</strong></p>
+
+<p align="center">
+  <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-0a0f1e">
+  <img alt="Version" src="https://img.shields.io/badge/renderer-2.1.0-3b82f6">
+  <img alt="Node" src="https://img.shields.io/badge/node-18%2B-339933?logo=nodedotjs&logoColor=white">
+  <img alt="Formats" src="https://img.shields.io/badge/output-16%3A9%20%C2%B7%201%3A1%20%C2%B7%209%3A16-a855f7">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-22c55e">
+</p>
+
+<p align="center">
+  <a href="#install"><b>Install</b></a> ·
+  <a href="#use-it">Use it</a> ·
+  <a href="#scenes-that-fit-the-code">Scenes</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#requirements">Requirements</a> ·
+  <a href="https://faizankhan789.github.io/codebase-flow-video/">Launch site</a>
+</p>
 
 [![codebase-flow-video explaining itself: agents tracing the code, a cited FLOW.md step, checks, the frame check and the finished video](docs/assets/promo-poster.jpg)](docs/assets/promo-16x9.mp4)
 
