@@ -1,4 +1,9 @@
-<h1 align="center">codebase-flow-video</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/faizankhan789/codebase-flow-video/main/assets/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/faizankhan789/codebase-flow-video/main/assets/logo-light.png" alt="codebase-flow-video" width="420">
+  </picture>
+</h1>
 
 <p align="center"><strong>Your codebase, explained in one video. Checked against the real code.</strong></p>
 
@@ -27,7 +32,7 @@
 
 The video above was rendered by the plugin itself, from a hand-written storyboard. ([launch site](https://faizankhan789.github.io/codebase-flow-video/))
 
-## Install the Claude Code plugin
+## Install
 
 ```bash
 /plugin marketplace add faizankhan789/codebase-flow-video
@@ -49,7 +54,7 @@ Restart Claude Code after copying.
 
 ### Also works with
 
-The skill is exposed at each agent's standard discovery path through symlinks to `skills/codebase-flow-video/`.
+The skill follows the Agent Skills format and is exposed at each agent's standard discovery path through symlinks to `skills/codebase-flow-video/`.
 
 | Agent | How it finds the skill |
 |---|---|
@@ -98,6 +103,14 @@ flow-9x16.mp4      Reels, Shorts, Stories   share.md       LinkedIn / X post, re
 ```
 
 Add `flow-video/` to `.gitignore` if you don't want to commit the videos.
+
+## What people use it for
+
+- **Explain a codebase to new people.** Onboard new developers with a code walkthrough video of the whole system, one chapter per pipeline, or watch it yourself to understand a new codebase before you change it. FLOW.md stays behind as a map of every step, with file and line.
+- **Show the architecture moving.** Instead of a static diagram you get a software architecture video: requests, services and records travel through the system like an animated flowchart. The tree-sitter code graph decides what is shown, so this codebase visualization matches what the code really does.
+- **Explain an AI system.** Agents built with LangGraph or CrewAI play out as a multi-agent workflow: passing work, calling tools and answering in chat. A RAG pipeline shows its sources, and an ETL pipeline gets data pipeline animation, stage by stage, with its queues and decisions.
+- **Start from a link.** Paste a GitHub or GitLab URL to turn a GitHub repo into a video; the repository is cloned and analysed first. Website to video works too: a product URL becomes a tour built from screenshots of the site.
+- **Reach people who don't read code.** Make a product launch video for clients, executives, investors and other non-technical stakeholders, a LinkedIn video in 1:1, and a vertical 9:16 cut for Reels and Shorts, with the post written for you. Every scene can also be exported as SVG and transparent PNG.
 
 ## Scenes that fit the code
 

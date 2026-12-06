@@ -2,7 +2,6 @@
 //   node assets/brand/render.mjs
 // Writes:
 //   assets/logo-light.png, assets/logo-dark.png, assets/icon.png
-//   assets/icon-square.png (full bleed, for platforms that apply their own mask)
 //   docs/og.png, docs/favicon.svg, docs/favicon-32.png, docs/apple-touch-icon.png
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
@@ -15,7 +14,7 @@ const require = createRequire(path.join(ROOT, 'skills/codebase-flow-video/render
 const INK = '#0E1324', BLUE = '#2D5BFF', MARK = '#FFE680', SLATE = '#556079', MIST = '#F2F4F8';
 
 // The mark: two code nodes flowing into a play triangle.
-export function markSvg({ size = 64, ground = INK, edge = 'none', radius = 15, link = '#56627F', small = false } = {}) {
+export function markSvg({ size = 64, ground = INK, edge = 'none', radius = 15, link = '#8D97B5', small = false } = {}) {
   if (small) {
     // 16-32px: thicker, lighter links and bigger dots so nothing blurs away.
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">`
@@ -30,9 +29,9 @@ export function markSvg({ size = 64, ground = INK, edge = 'none', radius = 15, l
     + (edge === 'none'
       ? `<rect width="64" height="64" rx="${radius}" fill="${ground}"/>`
       : `<rect x="0.5" y="0.5" width="63" height="63" rx="${radius}" fill="${ground}" stroke="${edge}"/>`)
-    + `<path d="M17 21L31 32M17 43L31 32" stroke="${link}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`
-    + `<circle cx="17" cy="21" r="5.2" fill="${MARK}"/>`
-    + `<circle cx="17" cy="43" r="5.2" fill="#FFFFFF"/>`
+    + `<path d="M17 21L31 32M17 43L31 32" stroke="${link}" stroke-width="5" stroke-linecap="round" fill="none"/>`
+    + `<circle cx="17" cy="21" r="6" fill="${MARK}"/>`
+    + `<circle cx="17" cy="43" r="6" fill="#FFFFFF"/>`
     + `<path d="M31 21.5L48.5 32L31 42.5Z" fill="${BLUE}" stroke="${BLUE}" stroke-width="4.5" stroke-linejoin="round"/>`
     + `</svg>`;
 }
@@ -43,7 +42,7 @@ const page = (body, css = '') => `<!doctype html><html><head><meta charset="utf-
   ${css}</style></head><body>${body}</body></html>`;
 
 function lockup(dark) {
-  const mark = dark ? markSvg({ size: 132, ground: '#182039', edge: '#2B3658', link: '#6B7799' }) : markSvg({ size: 132 });
+  const mark = dark ? markSvg({ size: 132, ground: '#182039', edge: '#2B3658', link: '#8D97B5' }) : markSvg({ size: 132 });
   return page(`<div class="l">${mark}<span>codebase-flow-video</span></div>`, `
     .l{display:inline-flex;align-items:center;gap:30px;padding:14px 18px}
     span{white-space:nowrap;font-weight:700;font-size:64px;letter-spacing:-.035em;color:${dark ? '#F4F6FB' : INK}}`);
@@ -113,8 +112,6 @@ async function main(only) {
       console.log('wrote docs/favicon.svg');
       await shot(browser, page(markSvg({ size: 32, small: true }), 'body{width:32px;height:32px}svg{display:block}'),
         path.join(ROOT, 'docs/favicon-32.png'), { w: 32, h: 32, transparent: true });
-      await shot(browser, page(markSvg({ size: 512, radius: 0 }), 'body{width:512px;height:512px}svg{display:block}'),
-        path.join(ROOT, 'assets/icon-square.png'), { w: 512, h: 512 });
     }
     if (want('og')) await shot(browser, og(), path.join(ROOT, 'docs/og.png'), { w: 1280, h: 640 });
   } finally {

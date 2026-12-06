@@ -6,6 +6,8 @@ It also maps every step and branch of a repo into FLOW.md, makes videos from a G
 
 Install in Claude Code with `/plugin marketplace add faizankhan789/codebase-flow-video` then `/plugin install codebase-flow-video@codebase-flow-video`, and ask: "Make a video of how this codebase works." It needs Node 18+ and ffmpeg; the first run installs Playwright, headless Chromium and tree-sitter parsers.
 
+People use it to onboard new developers, to explain an AI agent system or a data pipeline to non-technical stakeholders, and to turn a GitHub repo or a website into a launch video for LinkedIn. It ships as a Claude Code plugin, a Claude Code skill, and in the Agent Skills format for Codex CLI, Gemini CLI and opencode.
+
 ## Docs
 
 - [README](https://github.com/faizankhan789/codebase-flow-video/blob/main/README.md): what it does, install, options

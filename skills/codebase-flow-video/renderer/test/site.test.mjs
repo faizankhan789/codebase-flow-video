@@ -79,3 +79,92 @@ test('README intro uses the search phrases', () => {
     assert.ok(intro.includes(p), `README intro mentions "${p}"`);
   }
 });
+
+const pngSize = (rel) => {
+  const buf = readFileSync(path.join(ROOT, rel));
+  assert.equal(buf.toString('hex', 0, 8), '89504e470d0a1a0a', `${rel} is a PNG`);
+  return [buf.readUInt32BE(16), buf.readUInt32BE(20)];
+};
+
+test('plugin icon is a 256x256 PNG; icon sizes match their links', () => {
+  assert.ok(plugin.icon, 'plugin.json has an icon');
+  assert.deepEqual(pngSize(plugin.icon), [256, 256]);
+  assert.deepEqual(pngSize('docs/favicon-32.png'), [32, 32]);
+  assert.deepEqual(pngSize('docs/apple-touch-icon.png'), [180, 180]);
+});
+
+test('README: the logo is the single h1, dark source maps to the dark logo', () => {
+  const readme = read('README.md');
+  assert.equal((readme.match(/^# /gm) || []).length, 0, 'no markdown h1 besides the logo');
+  const h1 = readme.match(/^<h1[^>]*>([\s\S]*?)<\/h1>/);
+  assert.ok(h1, 'README starts with an <h1>');
+  assert.match(h1[1], /<source media="\(prefers-color-scheme: dark\)" srcset="https:\/\/raw\.githubusercontent\.com\/[^"]+\/assets\/logo-dark\.png">/);
+  assert.match(h1[1], /<img src="https:\/\/raw\.githubusercontent\.com\/[^"]+\/assets\/logo-light\.png" alt="codebase-flow-video"/);
+  const badge = readme.match(/badge\/renderer-(\d+\.\d+\.\d+)-/);
+  assert.equal(badge && badge[1], plugin.version, 'README version badge matches plugin.json');
+  for (const anchor of [...readme.matchAll(/<a href="#([\w-]+)"/g)].map((m) => m[1])) {
+    const ids = [...readme.matchAll(/^#{2,3} (.+)$/gm)].map((m) => m[1].toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s/g, '-'));
+    assert.ok(ids.includes(anchor), `README nav link #${anchor} has a matching heading`);
+  }
+  for (const f of ['assets/logo-light.png', 'assets/logo-dark.png']) {
+    const [w, h] = pngSize(f);
+    assert.ok(w > h * 3, `${f} is a wide lockup (${w}x${h})`);
+  }
+});
+
+const svgInner = (svg) => svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+
+test('nav mark and favicon are generated from the same markSvg()', async () => {
+  const { markSvg } = await import(path.join(ROOT, 'assets/brand/render.mjs'));
+  const small = svgInner(markSvg({ size: 64, small: true }));
+  const nav = html.match(/<a class="brand"[^>]*>\s*(<svg[\s\S]*?<\/svg>)/);
+  assert.ok(nav, 'nav has an svg mark');
+  assert.match(nav[1], /aria-hidden="true"/);
+  assert.equal(svgInner(nav[1]), small, 'nav mark matches markSvg({ small: true })');
+  assert.equal(svgInner(read('docs/favicon.svg').trim()), small, 'favicon.svg matches markSvg({ small: true })');
+});
+
+// Long-tail search phrases. Each one was fact-checked against SKILL.md and the references.
+const PHRASES = [
+  'Claude Code plugin', 'Claude Code skill', 'codebase explainer video', 'code walkthrough video',
+  'explain a codebase', 'understand a new codebase', 'onboard new developers', 'codebase visualization',
+  'software architecture video', 'turn a GitHub repo into a video', 'GitLab', 'website to video',
+  'product launch video', 'multi-agent workflow', 'LangGraph', 'CrewAI', 'RAG pipeline', 'ETL pipeline',
+  'data pipeline animation', 'animated flowchart', 'LinkedIn video', 'non-technical stakeholders',
+  'tree-sitter code graph', 'Agent Skills', 'SVG and transparent PNG',
+];
+const LLMS_CORE = ['Claude Code plugin', 'Claude Code skill', 'codebase explainer video', 'onboard new developers', 'non-technical stakeholders', 'Agent Skills'];
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Whole-phrase, case-insensitive: "Claude Code skills" does not count as "Claude Code skill".
+const count = (text, p) => (text.match(new RegExp(`(?<![\\w-])${esc(p)}(?![\\w-])`, 'gi')) || []).length;
+const norm = (k) => k.toLowerCase().replace(/[-\s]+/g, ' ').trim();
+
+test('phrase matching is whole-phrase', () => {
+  assert.equal(count('Claude Code skills', 'Claude Code skill'), 0);
+  assert.equal(count('a multi-agent workflows', 'multi-agent workflow'), 0);
+  assert.equal(count('Use the Claude Code skill.', 'claude code skill'), 1);
+});
+
+test('every phrase is in the README and the site JSON-LD; llms.txt has the core set', () => {
+  const readme = read('README.md');
+  assert.deepEqual(PHRASES.filter((p) => count(readme, p) === 0), [], 'README is missing phrases');
+  const ldKeywords = jsonLd().keywords.split(',').map((k) => k.trim());
+  assert.deepEqual(PHRASES.filter((p) => !ldKeywords.some((k) => norm(k) === norm(p))), [], 'JSON-LD keywords missing phrases');
+  const llms = read('docs/llms.txt');
+  assert.deepEqual(LLMS_CORE.filter((p) => count(llms, p) === 0), [], 'llms.txt is missing core phrases');
+  assert.equal(meta('name', 'keywords'), null, 'no meta keywords tag (ignored by Google, a spam signal elsewhere)');
+});
+
+test('no keyword stuffing anywhere', () => {
+  // The head repeats one description across og/twitter/JSON-LD by design; judge the visible page body.
+  const body = html.slice(html.indexOf('<body'));
+  const surfaces = { 'README.md': read('README.md'), 'docs/llms.txt': read('docs/llms.txt'), 'docs/index.html body': body };
+  for (const [name, text] of Object.entries(surfaces)) {
+    const stuffed = PHRASES.filter((p) => count(text, p) > 4);
+    assert.deepEqual(stuffed, [], `${name} repeats: ${stuffed.join(', ')}`);
+  }
+  for (const [name, list] of [['plugin.json keywords', plugin.keywords], ['JSON-LD keywords', jsonLd().keywords.split(',')]]) {
+    assert.ok(list.length <= 30, `${name}: ${list.length} (cap 30)`);
+    assert.equal(new Set(list.map(norm)).size, list.length, `${name}: duplicates after normalising case and hyphens`);
+  }
+});
