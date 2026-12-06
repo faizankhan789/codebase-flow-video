@@ -1,0 +1,23 @@
+# codebase-flow-video
+
+> A free, MIT-licensed Claude Code plugin (and agent skill) that reads a codebase with a tree-sitter code graph, checks every claim against the code, and renders an animated codebase explainer video in 16:9, 1:1 and 9:16, with original music and a post ready to share.
+
+It also maps every step and branch of a repo into FLOW.md, makes videos from a GitHub/GitLab URL (cloned and analysed) or a website URL (a product tour), and refuses to finish while any entry point, step or branch is missing from the video. Every frame is checked so nothing is cut off. Backgrounds default to white and adapt to any colour.
+
+Install in Claude Code with `/plugin marketplace add faizankhan789/codebase-flow-video` then `/plugin install codebase-flow-video@codebase-flow-video`, and ask: "Make a video of how this codebase works." It needs Node 18+ and ffmpeg; the first run installs Playwright, headless Chromium and tree-sitter parsers.
+
+## Docs
+
+- [README](https://github.com/faizankhan789/codebase-flow-video/blob/main/README.md): what it does, install, options
+- [SKILL.md](https://github.com/faizankhan789/codebase-flow-video/blob/main/skills/codebase-flow-video/SKILL.md): the full workflow the agent follows
+- [Storyboard guide](https://github.com/faizankhan789/codebase-flow-video/blob/main/skills/codebase-flow-video/references/storyboard-guide.md): every field of storyboard.json
+- [Visuals guide](https://github.com/faizankhan789/codebase-flow-video/blob/main/skills/codebase-flow-video/references/visuals-guide.md): the scene types (agents, chat, request, pipeline, decision, checklist, queue, screen, headline, showcase, code)
+
+## Examples
+
+- [Examples](https://github.com/faizankhan789/codebase-flow-video/tree/main/skills/codebase-flow-video/examples): ready storyboards, including the plugin's own promo video
+
+## Optional
+
+- [Launch site](https://faizankhan789.github.io/codebase-flow-video/)
+- [License (MIT)](https://github.com/faizankhan789/codebase-flow-video/blob/main/LICENSE)

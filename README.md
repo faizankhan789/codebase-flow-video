@@ -21,13 +21,13 @@
 
 [![codebase-flow-video explaining itself: agents tracing the code, a cited FLOW.md step, checks, the frame check and the finished video](docs/assets/promo-poster.jpg)](docs/assets/promo-16x9.mp4)
 
-`codebase-flow-video` is a Claude Code plugin that reads your project with a code graph, checks every claim against the code, and turns it into an animated explainer that **shows the product working**: agents talking and calling tools, a chat answering with sources, requests being checked, records changing as they move through a pipeline, real screenshots of your app. It uses your brand colours and fonts in a vivid, layered look (deep colour fields, translucent glass cards, gradient badges), adds an original music track, and renders 16:9, 1:1 and 9:16, with a post ready to share.
+`codebase-flow-video` is a Claude Code plugin (and Claude Code skill) that reads your project with a code graph, checks every claim against the code, and turns it into an animated codebase explainer video that **shows the product working**: agents talking and calling tools, a chat answering with sources, requests being checked, records changing as they move through a pipeline, real screenshots of your app. It uses your brand colours and fonts on a white background by default (pick any colour and every scene adapts), with translucent glass cards and gradient badges, adds an original music track, and renders 16:9, 1:1 and 9:16, with a post ready to share.
 
 **Nothing is skipped.** Every entry point the code graph finds, and every step and branch in the map, must be shown in the video or listed as deliberately left out with a reason; the tools refuse to finish otherwise. Big projects become chapters, one per pipeline.
 
 The video above was rendered by the plugin itself, from a hand-written storyboard. ([launch site](https://faizankhan789.github.io/codebase-flow-video/))
 
-## Install
+## Install the Claude Code plugin
 
 ```bash
 /plugin marketplace add faizankhan789/codebase-flow-video

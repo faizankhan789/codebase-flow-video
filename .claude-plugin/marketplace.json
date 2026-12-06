@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "codebase-flow-video",
-  "description": "Animated, code-verified explainer videos of any codebase.",
+  "description": "Claude Code plugin and skill for animated, code-verified codebase explainer videos.",
   "owner": {
     "name": "Faizan Khan"
   },
   "plugins": [
     {
       "name": "codebase-flow-video",
-      "description": "Reads a codebase with a code graph, verifies every claim, and renders an animated explainer that shows the product working, in your brand style, with original music (16:9, 1:1, 9:16).",
+      "description": "Claude Code plugin and skill that reads a codebase with a code graph, verifies every claim, and renders an animated explainer that shows the product working, in your brand style, with original music (16:9, 1:1, 9:16).",
       "source": "./",
       "category": "productivity",
       "version": "2.1.0"

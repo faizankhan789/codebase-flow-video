@@ -1,15 +1,21 @@
 {
   "name": "codebase-flow-video",
   "version": "2.1.0",
-  "description": "Understands a codebase end to end with a tree-sitter code graph, verifies every claim against the code, and renders an animated explainer that shows the product working (agents, chat, requests, pipelines, real screenshots) in your brand style, with original music, in 16:9, 1:1 and 9:16.",
+  "description": "Claude Code plugin and skill: understands a codebase end to end with a tree-sitter code graph, verifies every claim against the code, and renders an animated explainer that shows the product working (agents, chat, requests, pipelines, real screenshots) in your brand style, with original music, in 16:9, 1:1 and 9:16.",
   "author": {
     "name": "Faizan Khan"
   },
   "license": "MIT",
   "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "claude-code-skill",
+    "agent-skills",
+    "codebase-explainer",
+    "explainer",
+    "explainer-video",
     "video",
     "animation",
-    "explainer",
     "architecture",
     "code-graph",
     "tree-sitter",
@@ -18,6 +24,6 @@
     "linkedin",
     "agents"
   ],
-  "homepage": "https://github.com/faizankhan789/codebase-flow-video",
+  "homepage": "https://faizankhan789.github.io/codebase-flow-video/",
   "repository": "https://github.com/faizankhan789/codebase-flow-video"
 }

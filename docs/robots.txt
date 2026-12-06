@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faizankhan789.github.io/codebase-flow-video/sitemap.xml
