@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +16,7 @@
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="codebase-flow-video">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="codebase-flow-video: your codebase, explained in one video">
 <meta property="og:description" content="Claude Code plugin and skill that turns your codebase into a code-verified explainer video, every step cited to file and line, in 16:9, 1:1 and 9:16.">
 <meta property="og:url" content="https://faizankhan789.github.io/codebase-flow-video/">
@@ -86,28 +87,35 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--ink); text-decoration: none; }
   .brand svg { flex: none; }
   .nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; align-items: center; }
-  .nav ul a { color: var(--slate); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .nav ul a { color: var(--slate); text-decoration: none; font-weight: 500; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
   .nav ul a:hover { color: var(--ink); }
-  .nav .gh { color: var(--ink); font-weight: 600; padding: 9px 16px; border-radius: 999px; background: var(--mist); }
-  @media (max-width: 720px) { .nav ul li:not(:last-child) { display: none; } }
+  .nav .gh { color: var(--ink); font-weight: 600; padding: 0 18px; border-radius: 999px; background: var(--mist); }
+  @media (max-width: 720px) { .nav { flex-wrap: wrap; row-gap: 2px; padding-bottom: 10px; } .nav ul { flex-wrap: wrap; gap: 0 8px; margin-left: -4px; } .nav ul a { font-size: 14px; } .nav .gh { padding: 0 12px; } }
 
   /* Hero */
   .hero { padding-top: clamp(32px, 6vw, 80px); display: grid; gap: clamp(24px, 3vw, 40px) clamp(24px, 4vw, 56px); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
-  .hero h1 { grid-column: 1 / -1; margin: 0; font-size: clamp(42px, 7.4vw, 104px); line-height: .96; letter-spacing: -.045em; font-weight: 800; max-width: 12.5em; }
+  .hero h1 { grid-column: 1 / -1; margin: 0; font-size: clamp(42px, 7.4vw, 104px); line-height: .96; letter-spacing: -.045em; font-weight: 800; max-width: 12.5em; text-wrap: balance; }
   .hero .lede { margin: 0; }
   .hero .lede { margin: 0 0 24px; font-size: clamp(18px, 1.6vw, 20px); color: var(--slate); max-width: 34em; }
   .hero .lede strong { color: var(--ink); font-weight: 600; }
   @media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); align-items: start; } }
   .install { border-radius: 16px; background: var(--ink); color: #E8ECF8; padding: 16px 16px 16px 20px; display: flex; gap: 14px; align-items: center; }
-  .install pre { margin: 0; flex: 1; min-width: 0; overflow-x: auto; font: 400 13.5px/1.75 var(--mono); }
+  .install pre { margin: 0; flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: break-word; font: 400 12.5px/1.75 var(--mono); }
   .install pre span { color: #8D97B5; user-select: none; }
-  .copy { flex: none; font: 600 15px var(--sans); color: #fff; background: var(--blue); border: 0; border-radius: 10px; padding: 11px 18px; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+  .copy { flex: none; font: 600 15px var(--sans); color: #fff; background: var(--blue); border: 0; border-radius: 10px; padding: 0 18px; min-height: 44px; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
   .copy:hover { background: #1F48E6; }
   .copy:active { transform: scale(.97); }
   .hint { margin: 12px 0 0; font-size: 15px; color: var(--slate); }
 
   .reel { margin-top: clamp(32px, 5vw, 56px); border-radius: 20px; overflow: hidden; background: var(--mist); }
+  .reel { position: relative; }
   .reel video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .reel-toggle { position: absolute; right: 0; bottom: 0; margin: 14px; display: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(14, 19, 36, .78); color: #fff; font: 600 15px var(--sans); cursor: pointer; }
+  .reel-toggle.on { display: inline-flex; align-items: center; }
+  .reel-toggle:hover { background: var(--ink); }
+  .reel-toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px var(--blue); }
+  .no-js .copy, .no-js .controls fieldset { display: none; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   .reel-note { margin: 12px 2px 0; font-size: 14px; color: var(--slate); }
 
   section.wrap { margin-top: clamp(80px, 10vw, 136px); }
@@ -176,6 +184,7 @@
   .term .fit { color: #9BB8FF; }
   .term .dim { color: #7781A0; }
   .term div { white-space: pre; }
+  .term .note { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #8D97B5; }
 
   /* Trust */
   .rules { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
@@ -197,6 +206,8 @@
   .cta h2 { color: #fff; margin: 0; }
   .cta p { margin: 10px 0 0; color: #AEB7D3; }
   .cta .install { background: #1A2138; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (max-width: 480px) { .install { flex-direction: column; align-items: stretch; } }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 36px; padding-bottom: 48px; color: var(--slate); font-size: 15px; }
 
   @media (prefers-reduced-motion: reduce) {
@@ -208,7 +219,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap nav">
-  <a class="brand" href="#">
+  <a class="brand" href="#top">
     <svg aria-hidden="true" width="28" height="28" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E1324"/><path d="M15 18L32 32M15 46L32 32" stroke="#8D97B5" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="15" cy="18" r="8" fill="#FFE680"/><circle cx="15" cy="46" r="8" fill="#FFFFFF"/><path d="M31 17L54 32L31 47Z" fill="#2D5BFF" stroke="#2D5BFF" stroke-width="5" stroke-linejoin="round"/></svg>
     codebase-flow-video
   </a>
@@ -224,13 +235,13 @@
 
 <main id="main">
   <div class="wrap hero">
-    <h1>Your codebase, explained<br> in one video.</h1>
-    <p class="lede">A free Claude Code plugin. It maps every step your code takes, checks each one against the source, and animates it as agents working, chats answering and requests being checked. <strong>Every scene traces back to a line of code.</strong></p>
+    <h1>Your codebase, explained in one video.</h1>
+    <p class="lede">A free Claude Code plugin. It maps every step your code takes, checks each one against the source, and animates it as agents working, chats answering and requests being checked. <strong>Every step traces back to a line of code.</strong></p>
     <div>
       <div class="install">
         <pre id="cmd"><span>&gt; </span>/plugin marketplace add faizankhan789/codebase-flow-video
 <span>&gt; </span>/plugin install codebase-flow-video@codebase-flow-video</pre>
-        <button type="button" class="copy" data-copy="cmd">Copy</button>
+        <button type="button" class="copy" data-copy="cmd" data-what="the install commands" aria-label="Copy install commands">Copy</button>
       </div>
       <p class="hint">Then, in any project: “Make a video of how this codebase works.” A GitHub link or a website works too. Needs Node 18+ and ffmpeg.</p>
     </div>
@@ -238,7 +249,8 @@
 
   <div class="wrap">
     <div class="reel">
-      <video id="reel" src="assets/promo-16x9.mp4" poster="assets/promo-poster.jpg" muted loop playsinline preload="metadata" aria-label="Demo video rendered by the plugin, explaining how it works"></video>
+      <video id="reel" src="assets/promo-16x9.mp4" poster="assets/promo-poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Demo video rendered by the plugin, explaining how it works"><track kind="captions" src="assets/promo-16x9.vtt" srclang="en" label="English"></video>
+      <button type="button" class="reel-toggle" aria-controls="reel">Pause video</button>
     </div>
     <p class="reel-note">Rendered by the plugin itself, from a storyboard. Music is generated for each video.</p>
   </div>
@@ -247,7 +259,7 @@
     <h2 id="trace-h">From one line of code to one scene</h2>
     <p class="sub">Before anything is animated, Claude writes <code style="font:500 .9em var(--mono)">FLOW.md</code>: every pipeline, step and branch, with the file, the line and the exact code. A script rejects any quote that is not at that line. Only then does a step become a scene.</p>
     <div class="trace">
-      <div class="flow" aria-label="Excerpt from FLOW.md">
+      <div class="flow" role="figure" tabindex="0" aria-label="Excerpt from FLOW.md">
         <div class="h">P2.4 Refund decision</div>
         <div class="ref">src/refunds/policy.ts:14</div>
         <code><span class="ln">13</span>const limit = settings.autoRefundLimit;</code>
@@ -267,13 +279,13 @@
     <h2 id="studio-h">One storyboard, every screen</h2>
     <p class="sub">Each video renders in 16:9, 1:1 and 9:16 at once. Backgrounds are white by default; switch to dark or your brand colour and every card, icon and glow adjusts. Nothing is ever cut by the frame: the render stops if anything would be.</p>
     <div class="studio">
-      <form class="controls" aria-label="Preview options" onsubmit="return false">
+      <form class="controls" onsubmit="return false">
         <fieldset>
           <legend>Background</legend>
           <div class="seg">
             <input type="radio" name="bg" id="bg-white" value="white" checked><label for="bg-white"><i class="sw" style="background:#fff"></i>White</label>
             <input type="radio" name="bg" id="bg-dark" value="dark"><label for="bg-dark"><i class="sw" style="background:#0A0F1E"></i>Dark</label>
-            <input type="radio" name="bg" id="bg-brand" value="brand"><label for="bg-brand"><i class="sw" style="background:#0B2B26"></i>#0B2B26</label>
+            <input type="radio" name="bg" id="bg-brand" value="brand"><label for="bg-brand"><i class="sw" style="background:#0B2B26"></i>Brand<span class="visually-hidden"> colour, dark green</span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -319,17 +331,20 @@
         <li><b>Check every claim</b><span>A script confirms each file, line and quote. A fresh reviewer agent checks what they mean.</span></li>
         <li><b>Animate the story</b><span>Plain-language scenes in your brand, with original music, in three formats, plus a post to share.</span></li>
       </ol>
-      <div class="term" aria-label="Example renderer output">
-        <div><span class="p">$</span> node render.mjs flow-video/storyboard.json</div>
+      <div class="term" role="figure" tabindex="0" aria-label="Real output from the renderer for the bundled helpdesk-agents example, shortened">
+        <div><span class="p">$</span> node render.mjs helpdesk-agents/storyboard.json</div>
         <div class="dim">Style: neural, light background #FFFFFF</div>
-        <div><span class="ok">Coverage</span> steps 31/31  branches 12/12</div>
-        <div><span class="fit">FIT</span> [9x16] scene 4 (decision): moved inside</div>
-        <div class="dim">    the safe area</div>
-        <div>Music: original track generated</div>
-        <div>Rendering 16x9, 1x1, 9x16 at 30 fps</div>
-        <div><span class="ok">DONE</span> flow-video/flow-16x9.mp4 (1:23)</div>
-        <div><span class="ok">DONE</span> flow-video/flow-1x1.mp4  (1:23)</div>
-        <div><span class="ok">DONE</span> flow-video/flow-9x16.mp4 (1:23)</div>
+        <div><span class="fit">FIT</span> [16x9] scene 4 (decision): content reached</div>
+        <div class="dim">    past the frame or caption; scaled to 91% and</div>
+        <div class="dim">    moved inside the safe area</div>
+        <div>Music: original track generated for this video</div>
+        <div class="dim">    (neural, standard); pass --no-music for silence</div>
+        <div>Rendering 16x9, 1x1, 9x16 at 30 fps into</div>
+        <div class="dim">    …/helpdesk-agents</div>
+        <div><span class="ok">DONE</span> …/helpdesk-agents/flow-16x9.mp4 (1:23)</div>
+        <div><span class="ok">DONE</span> …/helpdesk-agents/flow-1x1.mp4 (1:23)</div>
+        <div><span class="ok">DONE</span> …/helpdesk-agents/flow-9x16.mp4 (1:23)</div>
+        <p class="note">Real output, shortened: progress lines and two FIT notes cut, long lines wrapped, paths trimmed.</p>
       </div>
     </div>
   </section>
@@ -371,10 +386,11 @@
       <div class="install">
         <pre id="cmd2"><span>&gt; </span>/plugin marketplace add faizankhan789/codebase-flow-video
 <span>&gt; </span>/plugin install codebase-flow-video@codebase-flow-video</pre>
-        <button type="button" class="copy" data-copy="cmd2">Copy</button>
+        <button type="button" class="copy" data-copy="cmd2" data-what="the install commands" aria-label="Copy install commands">Copy</button>
       </div>
     </div>
   </div>
+  <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
 </main>
 
 <footer class="wrap">
@@ -386,17 +402,50 @@
   // Hero video: play muted unless the viewer prefers reduced motion.
   const reel = document.getElementById('reel');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) reel.controls = true; else { reel.autoplay = true; reel.play().catch(() => { reel.controls = true; }); }
+  // The markup has native controls so the video works without JS. With JS and motion allowed,
+  // a visible Pause/Play button replaces them; if playback fails, native controls come back.
+  const toggle = document.querySelector('.reel-toggle');
+  const showControls = () => {
+    const hadFocus = document.activeElement === toggle;
+    reel.controls = true;
+    toggle.classList.remove('on');
+    if (hadFocus) reel.focus();
+  };
+  const label = () => { toggle.textContent = reel.paused ? 'Play video' : 'Pause video'; };
+  const failed = (e) => { if (e && e.name === 'AbortError') label(); else showControls(); };
+  if (reduce) showControls();
+  else {
+    reel.controls = false;
+    reel.autoplay = true;
+    toggle.classList.add('on');
+    reel.addEventListener('play', label);
+    reel.addEventListener('pause', label);
+    reel.addEventListener('error', showControls);
+    toggle.addEventListener('click', () => { if (reel.paused) reel.play().catch(failed); else reel.pause(); });
+    reel.play().then(label, failed);
+    label();
+  }
 
   // Copy buttons. The prompt marks are not part of the commands.
   document.querySelectorAll('.copy').forEach((btn) => btn.addEventListener('click', async () => {
     const text = [...document.getElementById(btn.dataset.copy).childNodes].filter((n) => !(n.nodeType === 1 && n.tagName === 'SPAN')).map((n) => n.textContent).join('').trim();
-    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select the text'; }
-    setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+    const status = document.getElementById('copy-status');
+    const what = btn.dataset.what || 'the text';
+    status.textContent = '';
+    const say = (msg) => setTimeout(() => { status.textContent = msg; }, 100);
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; say(`Copied ${what}`); }
+    catch {
+      // Select the commands so the reader only has to press the copy shortcut.
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById(btn.dataset.copy));
+      getSelection().removeAllRanges(); getSelection().addRange(range);
+      btn.textContent = 'Press Ctrl+C'; say(`Copy failed. ${what[0].toUpperCase() + what.slice(1)} are selected: press Ctrl+C or Cmd+C.`);
+    }
+    setTimeout(() => { btn.textContent = 'Copy'; status.textContent = ''; }, 4000);
   }));
 
   // Background and format switcher. The background choice also re-colours the scene gallery.
-  const names = { white: 'a white background', dark: 'a dark background', brand: 'the brand colour #0B2B26' };
+  const names = { white: 'a white background', dark: 'a dark background', brand: 'a dark green brand colour' };
   const studio = document.getElementById('studio-img');
   const swap = (img, src, alt) => {
     if (img.getAttribute('src') === src) return;
@@ -411,6 +460,9 @@
     document.querySelectorAll('img[data-scene]').forEach((img) => swap(img, `assets/scenes/${bg}/${img.dataset.scene}.jpg`));
   };
   document.querySelectorAll('.controls input').forEach((i) => i.addEventListener('change', update));
+
+  // Only now, with every handler attached, show the script-only controls.
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/, 'js');
 </script>
 </body>
 </html>

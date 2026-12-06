@@ -1,7 +1,7 @@
 // Keeps the launch site's SEO metadata in step with the plugin manifest.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -166,5 +166,67 @@ test('no keyword stuffing anywhere', () => {
   for (const [name, list] of [['plugin.json keywords', plugin.keywords], ['JSON-LD keywords', jsonLd().keywords.split(',')]]) {
     assert.ok(list.length <= 30, `${name}: ${list.length} (cap 30)`);
     assert.equal(new Set(list.map(norm)).size, list.length, `${name}: duplicates after normalising case and hyphens`);
+  }
+});
+
+test('worldwide indexing: one IndexNow key file, en_US locale, no hreflang', () => {
+  const keys = readdirSync(path.join(ROOT, 'docs')).filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+  assert.equal(keys.length, 1, `exactly one IndexNow key file in docs/ (found ${keys.length})`);
+  assert.equal(read(`docs/${keys[0]}`).trim(), keys[0].slice(0, -4), 'key file content equals its name');
+  assert.equal(meta('property', 'og:locale'), 'en_US');
+  assert.ok(!/hreflang/i.test(html), 'no hreflang without real translations');
+});
+
+test('every install command on the page equals the README install block', () => {
+  const readme = read('README.md').match(/## Install\s+```bash\n([\s\S]*?)```/);
+  assert.ok(readme, 'README has a bash install block');
+  const want = readme[1].trim().split('\n').map((l) => l.trim());
+  const pres = [...html.matchAll(/<pre id="(cmd\d*)">([\s\S]*?)<\/pre>/g)];
+  const copies = [...html.matchAll(/data-copy="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(pres.length >= 2, 'both install boxes found');
+  assert.deepEqual(copies.sort(), pres.map((m) => m[1]).sort(), 'every Copy button targets an install box');
+  for (const [, id, body] of pres) {
+    const got = body.replace(/<span>&gt; <\/span>/g, '').replace(/<[^>]+>/g, '').trim().split('\n').map((l) => l.trim());
+    assert.deepEqual(got, want, `#${id} differs from the README`);
+  }
+});
+
+test('JSON-LD description equals the meta description; sitemap has no hand-typed lastmod', () => {
+  assert.equal(jsonLd().description, meta('name', 'description'));
+  assert.ok(!/<lastmod>/.test(read('docs/sitemap.xml')), 'a lastmod nobody updates goes stale; leave it out');
+});
+
+test('hero video has a captions track; brand link is not an empty fragment', () => {
+  const v = html.match(/<video id="reel"[\s\S]*?<\/video>/);
+  assert.ok(v, 'hero video');
+  const t = v[0].match(/<track kind="captions" src="([^"]+)" srclang="en" label="[^"]+">/);
+  assert.ok(t, 'captions track');
+  const vtt = read(path.join('docs', t[1]));
+  assert.match(vtt, /^WEBVTT\n/);
+  assert.match(vtt, /\d\d:\d\d\.\d{3} --> \d\d:\d\d\.\d{3}\n\S/, 'at least one cue');
+  assert.ok(!/<a class="brand" href="#">/.test(html), 'brand link should name a target (#top)');
+});
+
+test('every line in the example terminal is a line render.mjs really prints', () => {
+  const block = html.match(/<div class="term"[^>]*>([\s\S]*?)\n\s*<\/div>\n/);
+  assert.ok(block, 'terminal block');
+  assert.match(block[0], /aria-label="[^"]*real output[^"]*shortened/i, 'labelled as real, shortened output');
+  const text = (s) => s.replace(/<[^>]+>/g, '').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const lines = [];
+  for (const [, cls, body] of block[1].matchAll(/<div( class="dim")?>([\s\S]*?)<\/div>/g)) {
+    const t = text(body);
+    if (cls && /^\s{2,}/.test(t) && lines.length) lines[lines.length - 1] += ' ' + t.trim(); // wrapped continuation
+    else lines.push(t);
+  }
+  const [cmd, ...out] = lines;
+  assert.match(cmd, /^\$ node render\.mjs \S+\.json/);
+  const src = read('skills/codebase-flow-video/renderer/render.mjs');
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const templates = [...src.matchAll(/console\.log\(`([^`]+)`\)/g)].map((m) =>
+    new RegExp('^' + m[1].split(/\$\{[^}]*\}/).map(esc).join('.+') + '$'));
+  assert.ok(out.length >= 5, 'shows several output lines');
+  for (const line of out) {
+    // "…" marks a trimmed path prefix; it stands for any text the template fills in.
+    assert.ok(templates.some((re) => re.test(line.replace(/…/g, '/x'))), `not a render.mjs output line: ${line}`);
   }
 });
